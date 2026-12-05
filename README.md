@@ -85,8 +85,8 @@ Options:
 This installs DOT_EMACS to the default location. Root privileges (via `sudo`)
 are required.
 
-Install and reinstall do not own `~/.emacs.d`. Only `~/.emacs`, `~/.mew.el` and
-`$TARGET/elisp` are replaced. `site-lisp`, `elpa`, `snippets`, run-time data and
+Installing or reinstalling DOT_EMACS replaces only `~/.emacs`, `~/.mew.el`
+and `$TARGET/elisp`. `site-lisp`, `elpa`, `snippets`, run-time data and
 any other user-local content under `~/.emacs.d` are preserved. Because
 `~/.emacs` and `~/.mew.el` are managed by DOT_EMACS and overwritten on update,
 put user-specific Emacs configuration in `~/.emacs.d/site-lisp/loader.el`.

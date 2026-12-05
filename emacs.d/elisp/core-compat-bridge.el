@@ -65,7 +65,8 @@ With prefix ARG, enable if ARG > 0, otherwise disable."
 
 ;; auto-async-byte-compile's own `aabc/status' only treats exit status 1
 ;; as an error, so other nonzero exit statuses (e.g. 2, 126, 127) are
-;; misjudged as normal or warning.  Provide a project-owned replacement
+;; incorrectly treated as normal or warning statuses.  Provide a project-owned
+;; replacement
 ;; that treats any nonzero EXITSTATUS as an error, and bridge it in once
 ;; auto-async-byte-compile is loaded, without editing the third-party file.
 (defun dot-emacs-aabc-status (exitstatus buffer)
