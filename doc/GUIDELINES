@@ -470,7 +470,7 @@ not done.
 What a bridge can reach:
 
 -   A bridge is loaded into the same session as the code it serves, so
-    it can repair whatever lives in state that the session keeps:
+    it can correct state maintained by that session:
     function cells and aliases, symbol properties such as the
     obsolescence mark a deprecated alias carries, variables, features,
     hooks, and `load-path`.
