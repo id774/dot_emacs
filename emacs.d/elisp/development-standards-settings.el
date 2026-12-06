@@ -88,7 +88,7 @@
 
 (defun development-standards--find-executable (tool)
   "Return the executable for TOOL applicable to the current file, or nil.
-The nearest node_modules/.bin/TOOL above the file comes first; `PATH'
+The nearest node_modules/.bin/TOOL above the file comes first. `PATH'
 is searched only when the project provides no local executable."
   (when buffer-file-name
     (let* ((local (concat "node_modules/.bin/" tool))
@@ -156,7 +156,7 @@ A Prettier failure leaves the buffer unchanged and shows a warning."
                     (replace-buffer-contents output))
                 (display-warning
                  'development-standards
-                 (format "Prettier failed (%s) for %s; the buffer is unchanged:\n%s"
+                 (format "Prettier failed (%s) for %s. The buffer is unchanged:\n%s"
                          status buffer-file-name
                          (with-temp-buffer
                            (insert-file-contents stderr)
@@ -164,7 +164,7 @@ A Prettier failure leaves the buffer unchanged and shows a warning."
           (error
            (display-warning
             'development-standards
-            (format "Prettier failed for %s; the buffer is unchanged: %s"
+            (format "Prettier failed for %s. The buffer is unchanged: %s"
                     buffer-file-name (error-message-string err)))))
       (kill-buffer output)
       (delete-file stderr))))
@@ -310,7 +310,7 @@ leaves the buffer unchanged and shows a warning.  The buffer is not saved."
                     (replace-buffer-contents output))
                 (display-warning
                  'development-standards
-                 (format "SQL Formatter failed (%s) for %s; the buffer is unchanged:\n%s"
+                 (format "SQL Formatter failed (%s) for %s. The buffer is unchanged:\n%s"
                          status buffer-file-name
                          (with-temp-buffer
                            (insert-file-contents stderr)
@@ -318,7 +318,7 @@ leaves the buffer unchanged and shows a warning.  The buffer is not saved."
           (error
            (display-warning
             'development-standards
-            (format "SQL Formatter failed for %s; the buffer is unchanged: %s"
+            (format "SQL Formatter failed for %s. The buffer is unchanged: %s"
                     buffer-file-name (error-message-string err)))))
       (kill-buffer output)
       (delete-file stderr))))
@@ -326,7 +326,7 @@ leaves the buffer unchanged and shows a warning.  The buffer is not saved."
 (defun development-standards--prisma-run (command unsaved-message)
   "Run Prisma COMMAND on the current schema file.
 Signal a user error with UNSAVED-MESSAGE when the buffer is modified.
-Return non-nil on success; on failure show a warning and return nil."
+Return non-nil on success. On failure, show a warning and return nil."
   (development-standards--check-local-file "\\.prisma\\'" "Prisma")
   (when (buffer-modified-p)
     (user-error "%s" unsaved-message))
@@ -355,7 +355,7 @@ Return non-nil on success; on failure show a warning and return nil."
 
 (defun development-standards-prisma-format-file ()
   "Format the current Prisma schema file with Prisma and reload it.
-The buffer must be saved first; it is not saved automatically."
+The buffer must be saved first. It is not saved automatically."
   (interactive)
   (when (development-standards--prisma-run
          "format" "Save the Prisma buffer before formatting")
@@ -364,7 +364,7 @@ The buffer must be saved first; it is not saved automatically."
 
 (defun development-standards-prisma-validate-file ()
   "Validate the current Prisma schema file with Prisma.
-The buffer must be saved first; it is not saved automatically."
+The buffer must be saved first. It is not saved automatically."
   (interactive)
   (when (development-standards--prisma-run
          "validate" "Save the Prisma buffer before validation")
@@ -455,7 +455,7 @@ is modified and UNSAVED-MESSAGE is non-nil, or when TOOL is not found."
 
 (defun development-standards-vitest-run-file ()
   "Run the Vitest tests in the current file once.
-The buffer must be saved first; it is not saved automatically."
+The buffer must be saved first. It is not saved automatically."
   (interactive)
   (let ((context (development-standards--tool-context
                   "vitest" "Save the buffer before running Vitest")))
@@ -465,7 +465,7 @@ The buffer must be saved first; it is not saved automatically."
 
 (defun development-standards-vitest-run-test-at-point ()
   "Run the Vitest test at the current line once.
-The buffer must be saved first; it is not saved automatically."
+The buffer must be saved first. It is not saved automatically."
   (interactive)
   (let ((context (development-standards--tool-context
                   "vitest" "Save the buffer before running Vitest")))
@@ -506,7 +506,7 @@ An existing live watch process for the same project is reused."
 
 (defun development-standards-cspell-check-file ()
   "Check the spelling of the current file with CSpell.
-The buffer must be saved first; it is not saved automatically."
+The buffer must be saved first. It is not saved automatically."
   (interactive)
   (let ((context (development-standards--tool-context
                   "cspell" "Save the buffer before checking spelling")))
@@ -546,7 +546,7 @@ The buffer must be saved first; it is not saved automatically."
 (defvar development-standards-lemminx-command '("lemminx")
   "Command list that starts the LemMinX XML language server over stdio.
 The first element is the program, looked up on `PATH' unless it is an
-absolute file name; the remaining elements are passed unchanged, for
+absolute file name. The remaining elements are passed unchanged, for
 example (\"java\" \"-jar\" \"/path/to/org.eclipse.lemminx-uber.jar\").")
 
 (defconst development-standards--xml-modes
@@ -608,7 +608,7 @@ registers, so the server falls back to its own file watcher instead."
      (_method (eql workspace/configuration)) &key items)
     "Return a default value for a missing `prisma' configuration section.
 The Prisma language server fails on a null section, so enable diagnostics
-there; configuration that Eglot resolved is returned unchanged."
+there. Configuration that Eglot resolved is returned unchanged."
     (let ((response (cl-call-next-method)))
       (dotimes (i (length items))
         (when (and (equal (plist-get (aref items i) :section) "prisma")
