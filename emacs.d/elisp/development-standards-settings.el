@@ -606,7 +606,7 @@ registers, so the server falls back to its own file watcher instead."
   (cl-defmethod eglot-handle-request :around
     ((_server development-standards-prisma-eglot-server)
      (_method (eql workspace/configuration)) &key items)
-    "Answer a missing `prisma' configuration section with a default.
+    "Return a default value for a missing `prisma' configuration section.
 The Prisma language server fails on a null section, so enable diagnostics
 there; configuration that Eglot resolved is returned unchanged."
     (let ((response (cl-call-next-method)))

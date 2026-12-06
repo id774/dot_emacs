@@ -112,7 +112,7 @@
 ;; so keep the names available through this compatibility mapping.  On newer
 ;; Emacs, cl may also have been loaded above when lexical-let/lexical-let*
 ;; semantics are required.  A name is bridged only when it is still undefined,
-;; so built-in definitions and anything loaded earlier always win.
+;; so built-in definitions and previously loaded definitions take precedence.
 (when (featurep 'cl-lib)
   (dolist (entry '((get* . cl-get)
                    (random* . cl-random)

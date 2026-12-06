@@ -13,7 +13,8 @@
 ;; Part of the DOT_EMACS configuration.
 ;; Despite the historical file name, this file does not persist *scratch*
 ;; contents across Emacs sessions.  It keeps the *scratch* buffer available
-;; during a session by refusing its kill and recreating it when necessary.
+;; during a session by preventing it from being killed and recreating it
+;; when necessary.
 ;; See doc/GUIDELINES for compatibility and maintenance policy.
 
 ;;; Code:
@@ -33,9 +34,9 @@
           (setq arg 0)
           (switch-to-buffer "*scratch*")))
     (cond ((= arg 0)
-           (message "*scratch* is cleared up."))
+           (message "The *scratch* buffer has been cleared."))
           ((= arg 1)
-           (message "another *scratch* is created")))))
+           (message "Another *scratch* buffer has been created.")))))
 
 (add-hook 'kill-buffer-query-functions
           (lambda ()
