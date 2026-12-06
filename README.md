@@ -42,7 +42,7 @@ in [doc/FEATURES.md](doc/FEATURES.md).
 
 A version named in a validation record or release history is evidence for
 that point in time, not an upper support boundary. This README therefore does
-not maintain a current newest-supported GNU Emacs or Debian release.
+not identify the latest supported version of GNU Emacs or Debian.
 
 ---
 
@@ -106,8 +106,8 @@ installer never deletes the path.
 Both commands install DOT_EMACS to `~/.emacs.d` without using `sudo`.
 
 With `~/.emacs.d` as the target, only `~/.emacs.d/elisp` is replaced as the
-DOT_EMACS-managed directory. `site-lisp` and the other sibling user data are
-preserved.
+DOT_EMACS-managed directory. `site-lisp` and other user data in the same parent
+directory are preserved.
 
 A trailing slash on a custom target does not change its installation
 semantics. For example, `~/.emacs.d` and `~/.emacs.d/` are treated as the
