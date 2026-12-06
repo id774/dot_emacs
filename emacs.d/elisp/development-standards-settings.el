@@ -42,8 +42,8 @@
 ;; behavior.
 ;;
 ;; Project-provided configuration and project-local tools are the source of
-;; truth wherever they exist.  DOT_EMACS invents no project formatting, lint
-;; or schema rule of its own.  A command that the user runs explicitly to
+;; truth wherever they exist.  DOT_EMACS does not define its own project
+;; formatting, lint or schema rules.  A command that the user runs explicitly to
 ;; invoke an external tool may rely on the default behavior that tool itself
 ;; defines.  External tools, language servers included, are provided by the
 ;; user or the project and are never installed automatically.  The absence

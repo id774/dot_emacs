@@ -197,7 +197,7 @@
 ;; so replaces the names bridged above with obsolete aliases, and the
 ;; compiler then reports every historical call in every file expanded later
 ;; in the same compilation, including files that never mention cl at all.
-;; Absorb that here rather than rewriting the bundled code.
+;; Handle these warnings here rather than rewriting the bundled code.
 ;;
 ;; Only the obsolescence mark is cleared, and only on a name this bridge is
 ;; responsible for, which is a name the cl to cl-lib rename moved to the same
