@@ -40,11 +40,11 @@ such as `jk` therefore means typing the two characters almost simultaneously.
 
 | Key | Command | Behavior | Condition | Source |
 | --- | --- | --- | --- | --- |
-| `C-h` | `delete-backward-char` | Deletes the character before point instead of opening the normal Emacs help prefix. On non-X/non-macOS terminals DOT_EMACS also translates `C-h` to DEL at the keyboard layer. | Always; terminal handling differs by window system | `emacs.d/elisp/global-set-key.el` |
+| `C-h` | `delete-backward-char` | Deletes the character before point instead of opening the normal Emacs help prefix. On non-X/non-macOS terminals DOT_EMACS also translates `C-h` to DEL at the keyboard layer. | Always, although terminal handling differs by window system | `emacs.d/elisp/global-set-key.el` |
 | `C-\` | `help-command` | Opens the Emacs help prefix moved away from `C-h`. | Always | `emacs.d/elisp/global-set-key.el` |
 | `C-M-g` | `keyboard-escape-quit` | Cancels the current command or exits a recursive editing state. | Always | `emacs.d/elisp/global-set-key.el` |
 | `C-x C-c` | `confirm-save-buffers-kill-emacs` | Asks `quit emacs?` before exiting Emacs. | Always | `emacs.d/elisp/global-set-key.el` |
-| `C-c C-c 0` / `C-x 7` | `confirm-kill-all-buffers` | Asks for confirmation and then attempts to kill all current buffers; buffers that refuse killing may remain. | Always | `emacs.d/elisp/global-set-key.el` |
+| `C-c C-c 0` / `C-x 7` | `confirm-kill-all-buffers` | Asks for confirmation and then attempts to kill all current buffers. Buffers that refuse killing may remain. | Always | `emacs.d/elisp/global-set-key.el` |
 | `M-RET` | `toggle-fullscreen` | Toggles the current frame between normal and full-screen display. | Graphical effect depends on the frame/window system | `emacs.d/elisp/configs.el` |
 
 DOT_EMACS aliases `yes-or-no-p` to `y-or-n-p`, so many confirmation prompts
@@ -130,7 +130,7 @@ find-function/find-variable key set supplied by the running Emacs version.
 | `C-c C-c C-u` / `C-c C-c u` | `undo` | Undoes the previous edit. | Always | `emacs.d/elisp/global-set-key.el` |
 | `C-c C-c C-r` / `C-c C-c r` | `redo` | Redoes an edit through the `redo` alias. | When undo-tree loads | `emacs.d/elisp/global-set-key.el`, `emacs.d/elisp/redo-settings.el` |
 | `M-/` | `redo` | Redoes an edit. This replaces the normal `M-/` dynamic-abbreviation binding. | When undo-tree loads | `emacs.d/elisp/redo-settings.el` |
-| `C-c C-c C-z` / `C-c C-c z` | `cua-mode` | Toggles CUA mode; DOT_EMACS uses CUA mainly for rectangle support and disables the normal CUA `C-x`/`C-c`/`C-v` remappings. | Always | `emacs.d/elisp/global-set-key.el`, `emacs.d/elisp/autoloads.el` |
+| `C-c C-c C-z` / `C-c C-c z` | `cua-mode` | Toggles CUA mode. DOT_EMACS uses CUA mainly for rectangle support and disables the normal CUA `C-x`/`C-c`/`C-v` remappings. | Always | `emacs.d/elisp/global-set-key.el`, `emacs.d/elisp/autoloads.el` |
 | `C-c C-c -` | `my-decrease-tab-width` | Decreases the current buffer's `tab-width`, down to a minimum of 1. | Always | `emacs.d/elisp/global-set-key.el` |
 | `C-c C-c +` | `my-increase-tab-width` | Increases the current buffer's `tab-width`. | Always | `emacs.d/elisp/global-set-key.el` |
 
@@ -150,7 +150,7 @@ The additional interactive command `M-x tab4` toggles the current buffer's
 | `C-c C-c C-d` / `C-c C-c d` | `describe-variable` | Describes an Emacs variable. | `emacs.d/elisp/global-set-key.el` |
 | `C-c C-c C-f` / `C-c C-c f` | `describe-function` | Describes an Emacs function. | `emacs.d/elisp/global-set-key.el` |
 | `C-c C-c C-b` | `describe-bindings` | Displays active key bindings. | `emacs.d/elisp/global-set-key.el` |
-| `M-g M-t` | `google-this` | Searches the current symbol/region using `google-this`; DOT_EMACS uses a Japanese-oriented search URL with a five-year date range. | `google-this` must load | `emacs.d/elisp/google-this-settings.el` |
+| `M-g M-t` | `google-this` | Searches the current symbol/region using `google-this`. DOT_EMACS uses a Japanese-oriented search URL with a five-year date range. | `google-this` must load | `emacs.d/elisp/google-this-settings.el` |
 
 ### 2.8 Display controls
 
@@ -180,7 +180,7 @@ The additional interactive command `M-x tab4` toggles the current buffer's
 | --- | --- | --- | --- |
 | `C-c k` / `C-c C-k` | `clear-kill-ring` | Clears the Emacs kill ring and, when GUI selection support is available, clears the system clipboard as well. | `emacs.d/elisp/global-set-key.el`, `emacs.d/elisp/clear-kill-ring.el` |
 | `C-x x w` | `auto-save-buffers-enhanced-toggle-activity` | Temporarily enables or disables DOT_EMACS's enhanced direct-to-file automatic saving. | `emacs.d/elisp/auto-save-buffers-settings.el` |
-| `C-c M-c p` | `global-proxy-use-toggle` | Toggles the stored `global-proxy-use` flag; it does not reload or reconfigure network integrations already loaded. | `emacs.d/elisp/global-set-key.el` |
+| `C-c M-c p` | `global-proxy-use-toggle` | Toggles the stored `global-proxy-use` flag. It does not reload or reconfigure network integrations already loaded. | `emacs.d/elisp/global-set-key.el` |
 
 `proxy.el` owns DOT_EMACS's shared environment-level proxy configuration:
 `global-proxy-use`, `global-proxy-server`, `global-proxy-port`,
@@ -197,7 +197,7 @@ Therefore the final DOT_EMACS binding for `C-c k` is `clear-kill-ring`.
 
 | Key | Command | Behavior | Condition | Source |
 | --- | --- | --- | --- | --- |
-| `<zenkaku-hankaku>` | `toggle-input-method` | Toggles the input method; Mozc is selected as the default input method. | Graphical GNU/Linux and `mozc` available | `emacs.d/elisp/configs.el` |
+| `<zenkaku-hankaku>` | `toggle-input-method` | Toggles the input method. Mozc is selected as the default input method. | Graphical GNU/Linux and `mozc` available | `emacs.d/elisp/configs.el` |
 
 ## 3. Key chords
 
@@ -738,7 +738,7 @@ When their libraries are available, DOT_EMACS also enables or initializes:
 | `highlight-unique-symbol` | Enables unique-symbol highlighting. | `emacs.d/elisp/autoloads.el` |
 | `dired-async` | Enables asynchronous Dired operations. | `emacs.d/elisp/autoloads.el` |
 | `minibuf-isearch` | Loads minibuffer incremental-search extensions. | `emacs.d/elisp/autoloads.el` |
-| `git` / `git-blame` | Loads the bundled Git integration. `M-x git-status` opens the repository status interface; `M-x git-blame-mode` toggles incremental blame for the current file; `M-x git-reblame` refreshes active blame information. | `emacs.d/elisp/autoloads.el` |
+| `git` / `git-blame` | Loads the bundled Git integration. `M-x git-status` opens the repository status interface. `M-x git-blame-mode` toggles incremental blame for the current file. `M-x git-reblame` refreshes active blame information. | `emacs.d/elisp/autoloads.el` |
 | `open-junk-file` | `M-x open-junk-file` prompts for the file extension, then opens a timestamped junk file named by the default format `~/junk/%Y/%m/%d-%H%M%S.`. | `emacs.d/elisp/autoloads.el` |
 | `timidity` | When available, registers `M-x timidity` (TiMidity++) for autoloading. | `emacs.d/elisp/autoloads.el` |
 | `italk` | Loads it quietly when available. | `emacs.d/elisp/autoloads.el` |
@@ -1267,7 +1267,7 @@ depend on the running version.
 | Emacs 23.4-24.x | Legacy sequential `C-a`/`C-e`, backward case-conversion helpers, and smartchr insertion bindings can be enabled. JSP `autostart` is also loaded on Emacs earlier than 25. |
 | Emacs 23.4-29.x | zlc provides visible minibuffer completion and arrow-key candidate navigation. |
 | Emacs earlier than 27 | Erlang mode is loaded/associated when available. |
-| Emacs 28+ | Abbreviations are saved silently in `~/.emacs.d/abbrev_defs`; `abbrev-mode` itself remains off by default. |
+| Emacs 28+ | Abbreviations are saved silently in `~/.emacs.d/abbrev_defs`. `abbrev-mode` itself remains off by default. |
 | Emacs 30+ | DOT_EMACS uses built-in `minibuffer-visible-completions` instead of zlc. |
 
 Native-compilation warning pop-ups are suppressed when the corresponding
@@ -1285,12 +1285,12 @@ Sources: `emacs.d/elisp/init.el`,
 
 | Platform/environment | DOT_EMACS behavior | Source |
 | --- | --- | --- |
-| GNU/Linux graphical Emacs | Uses Linux font/frame defaults; enables Mozc and `<zenkaku-hankaku>` when Mozc is available. | `emacs.d/elisp/faces.el`, `emacs.d/elisp/configs.el` |
+| GNU/Linux graphical Emacs | Uses Linux font/frame defaults and enables Mozc and `<zenkaku-hankaku>` when Mozc is available. | `emacs.d/elisp/faces.el`, `emacs.d/elisp/configs.el` |
 | GNU/Linux with `/dev/shm` | Uses `/dev/shm` for temporary files. | `emacs.d/elisp/configs.el` |
 | GNU/Linux Ruby editing | Attempts to enable ruby-electric, ruby-block, and Ruby debugger integration. | `emacs.d/elisp/ruby-optional-load.el` |
 | macOS | Uses Menlo/Hiragino fonts, maps Command to Meta and Option to Super, disables selected italic faces, and uses Preview for YaTeX output. | `emacs.d/elisp/faces.el`, `emacs.d/elisp/yatex-mode.el` |
 | Apple Silicon/Homebrew | Adds `/opt/homebrew/bin` to executable paths when present. | `emacs.d/elisp/init.el` |
-| X Window System | Binds the Delete key to `delete-char`; `C-h` is not keyboard-translated. | `emacs.d/elisp/global-set-key.el` |
+| X Window System | Binds the Delete key to `delete-char`. `C-h` is not keyboard-translated. | `emacs.d/elisp/global-set-key.el` |
 | macOS/NS window system | Leaves `C-h` untranslated, then binds it as backward delete. | `emacs.d/elisp/global-set-key.el` |
 | Other/terminal window systems | Translates `C-h` to DEL before keymap processing. | `emacs.d/elisp/global-set-key.el` |
 | Terminal xterm/screen | Updates the terminal title when buffer selection changes. | `emacs.d/elisp/screen.el` |
