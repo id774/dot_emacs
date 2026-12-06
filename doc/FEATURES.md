@@ -8,8 +8,8 @@ all commands or default bindings provided by bundled third-party libraries.
 Instead, it documents the bindings, automatic behavior, and defaults that
 DOT_EMACS itself installs, enables, or changes.
 
-The Emacs Lisp implementation is the primary source of fact for what
-currently happens. This document records the intended user-facing behavior.
+The Emacs Lisp implementation is the primary source of information about
+actual behavior. This document records the intended user-facing behavior.
 When the two disagree, the implementation is not treated as correct by
 default: history and intended behavior are checked, and if the
 implementation shows a regression, the implementation is corrected rather
