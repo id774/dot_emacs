@@ -121,7 +121,7 @@
   (global-set-key (kbd "C-c k") 'browse-kill-ring))
 
 ;; Minibuffer completion navigation.
-;; GNU Emacs 30+ provides visible completion navigation natively;
+;; GNU Emacs 30+ provides visible completion navigation natively, while
 ;; older versions keep using the historical zlc implementation.
 (if (boundp 'minibuffer-visible-completions)
     (setq minibuffer-visible-completions t)

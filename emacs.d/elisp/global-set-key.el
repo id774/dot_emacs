@@ -243,8 +243,8 @@
 (define-key global-map "\C-c\C-c\ t" 'delete-trailing-whitespace)
 
 ;; Toggle the stored proxy-use flag.
-;; Network integrations may consume this flag during their own load/setup;
-;; this command does not reload or reconfigure integrations already loaded.
+;; Network integrations may consume this flag during their own load/setup,
+;; but this command does not reload or reconfigure integrations already loaded.
 (defun global-proxy-use-toggle ()
   "Toggle `global-proxy-use' without reconfiguring loaded integrations."
   (interactive)
