@@ -571,7 +571,7 @@ byte_compile_all() {
 
     echo "[INFO] Byte compilation summary: $BYTE_COMPILE_SUCCEEDED succeeded, $BYTE_COMPILE_FAILED failed."
     if [ "$BYTE_COMPILE_FAILED" -gt 0 ]; then
-        echo "[WARN] Byte compilation completed with $BYTE_COMPILE_FAILED failure(s); installation will continue." >&2
+        echo "[WARN] Byte compilation completed with $BYTE_COMPILE_FAILED failure(s). Installation will continue." >&2
     fi
 }
 
@@ -710,7 +710,7 @@ uninstall() {
     [ -f "$HOME/.emacs" ] && rm -f "$HOME/.emacs"
     [ -f "$HOME/.mew.el" ] && rm -f "$HOME/.mew.el"
 
-    # Remove ~/.emacs.d/elisp only when it is the DOT_EMACS symlink; any other
+    # Remove ~/.emacs.d/elisp only when it is the DOT_EMACS symlink. Any other
     # ~/.emacs.d/elisp, and all other ~/.emacs.d content, belongs to the user.
     if read_symlink "$HOME/.emacs.d/elisp" && [ "$LINK_DEST" = "$TARGET/elisp" ]; then
         rm -f "$HOME/.emacs.d/elisp"

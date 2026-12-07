@@ -260,7 +260,7 @@ are shown.
 ├── dot_mew.el                Installed as ~/.mew.el. Mew (mail) settings.
 ├── install_dotemacs.sh       Installer and uninstaller.
 ├── emacs.d/
-│   ├── elisp/                The configuration itself. Copied to the target; selected
+│   ├── elisp/                The configuration itself. It is copied to the target, and selected
 │   │                         modules are byte-compiled while bootstrap/orchestration and
 │   │                         load-order-sensitive configuration files remain source-loaded.
 │   │   ├── init.el           Entry point. Sets paths, then loads autoloads.el.
