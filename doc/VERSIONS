@@ -1,6 +1,11 @@
 dot_emacs Repository Version History
 ====================================
 
+v26.12 (Release Date: TBD)
+--------------------------
+- Improve English in documentation, source comments, and diagnostic messages,
+  and clarify repository maintenance policies.
+
 v26.10 (2026-10-25)
 -------------------
 - Preserve `site-lisp`, `elpa`, `.recentf`, and other user-local data across
