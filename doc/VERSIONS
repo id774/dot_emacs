@@ -47,10 +47,10 @@ v26.08 (2026-08-26)
 - Remove zencoding-mode, including the copy bundled inside nXhtml, along with its
   mode hooks and key bindings, while keeping nXhtml itself.
 - Remove web-mode, flymake-cursor and anything-complete.
-- Remove the bundled ESS and its compatibility bridge; ESS is now an external
+- Remove the bundled ESS and its compatibility bridge. ESS is now an external
   user-managed dependency when R or S support is needed.
 - Remove legacy Meadow support (dot_emacs_on_meadow) and pre-Emacs-23 fallbacks
-  like wb-line-number; GNU Emacs 23.4 stays the minimum.
+  like wb-line-number. GNU Emacs 23.4 stays the minimum.
 - Remove the unused auto-complete-config.el helper library and the
   auto-complete-pkg.el metadata file.
 - Replace the bundled Helm path for Emacs 24 through 26 with Anything on every
@@ -87,7 +87,7 @@ v26.08 (2026-08-26)
 - Move the bundled cl-lib.el copy into its own directory, loaded only on Emacs
   23.4-24.2, so Emacs 24.3+ uses its built-in cl-lib instead.
 - Pass the bundled cl-lib directory to the dired-async child on Emacs 23.4-24.2,
-  where emacs -Q cannot require it otherwise; add nothing on 24.3+.
+  where emacs -Q cannot require it otherwise, with no addition on 24.3+.
 - Fix the with-eval-after-load fallback so deferred Anything key bindings run
   correctly on GNU Emacs 23.4 through 24.3.
 - Fix async byte compilation status reporting: replace aabc/status (which
