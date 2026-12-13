@@ -75,7 +75,7 @@
 ;; actionscript-mode
 (when (require 'actionscript-mode nil t)
   (setq auto-mode-alist
-        (cons '("\.as\'" . actionscript-mode) auto-mode-alist)))
+        (cons '("\\.as\\'" . actionscript-mode) auto-mode-alist)))
 
 ;; Use larger text in text-mode
 (add-hook 'text-mode-hook
